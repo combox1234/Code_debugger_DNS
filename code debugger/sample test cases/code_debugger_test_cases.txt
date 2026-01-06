@@ -1,0 +1,553 @@
+================================================================================
+                    CODE DEBUGGER TEST CASES COLLECTION
+================================================================================
+
+This file contains various test cases for the Code Debugger application.
+Copy and paste these test cases into your code debugger to test functionality.
+
+How to use:
+1. Run: python code_debugger.py
+2. Copy and paste any test case below
+3. Press Ctrl+Z (Windows) or Ctrl+D (Linux/Mac) to submit
+4. Compare result with expected outcome
+
+================================================================================
+                              C++ TEST CASES
+================================================================================
+
+TEST CASE 1: C++ with iostream typo (Original Issue)
+Expected: ERROR - iosteram header not found
+---
+#include<iosteram>
+int main(){
+    cout<<"my name is parth";
+}
+
+TEST CASE 2: Valid C++ Hello World
+Expected: NO ERRORS
+---
+#include<iostream>
+using namespace std;
+int main(){
+    cout<<"Hello World"<<endl;
+    return 0;
+}
+
+TEST CASE 3: C++ with missing semicolon
+Expected: ERROR - missing semicolon
+---
+#include<iostream>
+using namespace std;
+int main(){
+    cout<<"Hello World"
+    return 0;
+}
+
+TEST CASE 4: C++ code fragment
+Expected: NO ERRORS (should be wrapped automatically)
+---
+cout << "Hello World";
+
+TEST CASE 5: C++ using std:: prefix
+Expected: NO ERRORS
+---
+#include<iostream>
+int main(){
+    std::cout << "Hello World";
+    return 0;
+}
+
+TEST CASE 6: C++ with multiple errors
+Expected: ERROR - multiple issues
+---
+#include<iosteram>
+int main(){
+    cout<<"Hello World"
+    return 0
+}
+
+TEST CASE 7: C++ with cin input
+Expected: NO ERRORS
+---
+#include<iostream>
+using namespace std;
+int main(){
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+    cout << "You entered: " << num;
+    return 0;
+}
+
+TEST CASE 8: C++ with vector (STL)
+Expected: NO ERRORS
+---
+#include<iostream>
+#include<vector>
+using namespace std;
+int main(){
+    vector<int> numbers = {1, 2, 3, 4, 5};
+    for(int num : numbers) {
+        cout << num << " ";
+    }
+    return 0;
+}
+
+================================================================================
+                               C TEST CASES
+================================================================================
+
+TEST CASE 9: Valid C Hello World
+Expected: NO ERRORS
+---
+#include<stdio.h>
+int main(){
+    printf("Hello World\n");
+    return 0;
+}
+
+TEST CASE 10: C with missing semicolon
+Expected: ERROR - missing semicolon
+---
+#include<stdio.h>
+int main(){
+    printf("Hello World")
+    return 0;
+}
+
+TEST CASE 11: C code fragment
+Expected: NO ERRORS (should be wrapped automatically)
+---
+printf("Hello World");
+
+TEST CASE 12: C with missing header
+Expected: ERROR - printf not declared
+---
+int main(){
+    printf("Hello World");
+    return 0;
+}
+
+TEST CASE 13: C with scanf input
+Expected: NO ERRORS
+---
+#include<stdio.h>
+int main(){
+    int age;
+    printf("Enter your age: ");
+    scanf("%d", &age);
+    printf("You are %d years old\n", age);
+    return 0;
+}
+
+TEST CASE 14: C with undefined variable
+Expected: ERROR - undefined variable
+---
+#include<stdio.h>
+int main(){
+    printf("Value is: %d\n", undefinedVar);
+    return 0;
+}
+
+TEST CASE 15: C with missing parenthesis
+Expected: ERROR - syntax error
+---
+#include<stdio.h>
+int main(){
+    if(1 == 1 {
+        printf("True");
+    }
+    return 0;
+}
+
+================================================================================
+                             PYTHON TEST CASES
+================================================================================
+
+TEST CASE 16: Valid Python Hello World
+Expected: NO ERRORS
+---
+def main():
+    print("Hello World")
+
+if __name__ == "__main__":
+    main()
+
+TEST CASE 17: Python code fragment
+Expected: NO ERRORS
+---
+print("Hello World")
+
+TEST CASE 18: Python with syntax error (missing closing parenthesis)
+Expected: ERROR - unclosed parenthesis
+---
+def greet(name):
+    print(f"Hello {name}"
+greet("World")
+
+TEST CASE 19: Python with import
+Expected: NO ERRORS
+---
+import os
+import sys
+print("Hello World")
+
+TEST CASE 20: Python class definition
+Expected: NO ERRORS
+---
+class Person:
+    def __init__(self, name):
+        self.name = name
+    
+    def greet(self):
+        print(f"Hello, I'm {self.name}")
+
+p = Person("Alice")
+p.greet()
+
+TEST CASE 21: Python with indentation error
+Expected: ERROR - indentation error
+---
+def hello():
+print("Hello")
+
+TEST CASE 22: Python with undefined variable
+Expected: ERROR - name not defined (runtime error, not syntax)
+---
+print(undefined_variable)
+
+TEST CASE 23: Python with invalid syntax
+Expected: ERROR - invalid syntax
+---
+def broken_function()
+    print("Missing colon")
+
+TEST CASE 24: Python list comprehension
+Expected: NO ERRORS
+---
+numbers = [1, 2, 3, 4, 5]
+squares = [x**2 for x in numbers]
+print(squares)
+
+================================================================================
+                              JAVA TEST CASES
+================================================================================
+
+TEST CASE 25: Valid Java Hello World
+Expected: NO ERRORS
+---
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+
+TEST CASE 26: Java with missing semicolon
+Expected: ERROR - missing semicolon
+---
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello World")
+    }
+}
+
+TEST CASE 27: Java code fragment
+Expected: NO ERRORS (should be wrapped automatically)
+---
+System.out.println("Hello World");
+
+TEST CASE 28: Java with missing closing brace
+Expected: ERROR - missing closing brace
+---
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    
+
+TEST CASE 29: Java with variable declaration
+Expected: NO ERRORS
+---
+public class Variables {
+    public static void main(String[] args) {
+        int age = 25;
+        String name = "John";
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+TEST CASE 30: Java with method definition
+Expected: NO ERRORS
+---
+public class Calculator {
+    public static int add(int a, int b) {
+        return a + b;
+    }
+    
+    public static void main(String[] args) {
+        int result = add(5, 3);
+        System.out.println("Result: " + result);
+    }
+}
+
+TEST CASE 31: Java with compilation error
+Expected: ERROR - cannot find symbol
+---
+public class ErrorTest {
+    public static void main(String[] args) {
+        undefinedMethod();
+    }
+}
+
+================================================================================
+                              EDGE CASES
+================================================================================
+
+TEST CASE 32: Empty code
+Expected: Language = unknown, No code provided
+---
+
+
+TEST CASE 33: Only whitespace
+Expected: Language = unknown, No code provided
+---
+   
+   
+   
+
+TEST CASE 34: Random text
+Expected: Language = unknown, Not recognized
+---
+This is just random text that doesn't match any programming language pattern.
+
+TEST CASE 35: Mixed language comments
+Expected: Language = cpp, NO ERRORS
+---
+// This is a C++ program with comments
+#include<iostream>
+using namespace std;
+int main(){
+    cout << "Hello World"; // Print message
+    return 0;
+}
+
+TEST CASE 36: HTML-like syntax (should not be recognized)
+Expected: Language = unknown, Not recognized
+---
+<html>
+<head><title>Test</title></head>
+<body>Hello World</body>
+</html>
+
+TEST CASE 37: SQL-like syntax (should not be recognized)
+Expected: Language = unknown, Not recognized
+---
+SELECT * FROM users WHERE age > 18;
+
+TEST CASE 38: Single line comment
+Expected: Language = unknown, Not recognized
+---
+// Just a comment
+
+================================================================================
+                            COMPLEX TEST CASES
+================================================================================
+
+TEST CASE 39: C++ with complex template (might cause issues)
+Expected: May show errors depending on compiler
+---
+#include<iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+
+template<typename T>
+void printVector(const vector<T>& v) {
+    for(const auto& item : v) {
+        cout << item << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    vector<int> nums = {3, 1, 4, 1, 5, 9};
+    sort(nums.begin(), nums.end());
+    printVector(nums);
+    return 0;
+}
+
+TEST CASE 40: Python with advanced features
+Expected: NO ERRORS
+---
+from typing import List, Dict
+import json
+
+class DataProcessor:
+    def __init__(self, data: List[Dict]) -> None:
+        self.data = data
+    
+    def process(self) -> List[str]:
+        return [
+            json.dumps(item) 
+            for item in self.data 
+            if 'active' in item and item['active']
+        ]
+
+# Usage
+processor = DataProcessor([
+    {'name': 'Alice', 'active': True},
+    {'name': 'Bob', 'active': False}
+])
+result = processor.process()
+print(result)
+
+TEST CASE 41: Java with exception handling
+Expected: NO ERRORS
+---
+public class ExceptionTest {
+    public static void main(String[] args) {
+        try {
+            int result = divide(10, 0);
+            System.out.println("Result: " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Operation completed");
+        }
+    }
+    
+    public static int divide(int a, int b) throws ArithmeticException {
+        if (b == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        return a / b;
+    }
+}
+
+TEST CASE 42: C with function pointers (advanced)
+Expected: NO ERRORS or might show warnings
+---
+#include<stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int main() {
+    int (*operation)(int, int);
+    
+    operation = add;
+    printf("Addition: %d\n", operation(5, 3));
+    
+    operation = multiply;
+    printf("Multiplication: %d\n", operation(5, 3));
+    
+    return 0;
+}
+
+================================================================================
+                          PERFORMANCE TEST CASES
+================================================================================
+
+TEST CASE 43: Large C++ code block
+Expected: NO ERRORS (tests handling of larger code)
+---
+#include<iostream>
+#include<vector>
+#include<string>
+#include<map>
+using namespace std;
+
+class Student {
+private:
+    string name;
+    int id;
+    vector<int> grades;
+
+public:
+    Student(string n, int i) : name(n), id(i) {}
+    
+    void addGrade(int grade) {
+        grades.push_back(grade);
+    }
+    
+    double getAverage() {
+        if(grades.empty()) return 0.0;
+        int sum = 0;
+        for(int grade : grades) {
+            sum += grade;
+        }
+        return (double)sum / grades.size();
+    }
+    
+    void display() {
+        cout << "Student: " << name << " (ID: " << id << ")" << endl;
+        cout << "Average: " << getAverage() << endl;
+    }
+};
+
+int main() {
+    map<int, Student> students;
+    
+    students[1] = Student("Alice", 1);
+    students[2] = Student("Bob", 2);
+    
+    students[1].addGrade(85);
+    students[1].addGrade(92);
+    students[1].addGrade(78);
+    
+    students[2].addGrade(91);
+    students[2].addGrade(87);
+    students[2].addGrade(95);
+    
+    for(auto& pair : students) {
+        pair.second.display();
+        cout << "---" << endl;
+    }
+    
+    return 0;
+}
+
+================================================================================
+                                NOTES
+================================================================================
+
+TESTING TIPS:
+1. Start with simple test cases first
+2. Test one language at a time
+3. Check that error messages are clear and helpful
+4. Verify that language detection is accurate
+5. Test both valid and invalid code samples
+
+EXPECTED BEHAVIORS:
+- SHOULD PASS = "No syntax errors detected"
+- SHOULD SHOW ERROR = "Error detected:" followed by details
+- SHOULD DETECT UNKNOWN = "Language not recognized"
+
+COMMON ISSUES TO TEST:
+- Missing semicolons
+- Missing headers/imports
+- Syntax errors
+- Undefined variables/functions
+- Missing parentheses/brackets
+- Indentation errors (Python)
+- Class naming issues (Java)
+
+PERFORMANCE NOTES:
+- Large code blocks should still be processed
+- Error detection should be reasonably fast
+- Memory usage should be reasonable for typical code snippets
+
+================================================================================
+                              END OF TEST CASES
+================================================================================
+
+Total Test Cases: 43
+Languages Covered: C++, C, Python, Java
+Categories: Basic syntax, Fragments, Errors, Edge cases, Complex code, Performance
+
+Last Updated: September 2025
+Created for: Code Debugger Application Testing
